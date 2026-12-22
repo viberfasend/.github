@@ -1,0 +1,11 @@
+{
+  "owner": "viberfasend",
+  "release_reviewer": "andi1984",
+  "repos": {
+    "clubpub": { "releases": true },
+    "clubpub-web": { "releases": false },
+    "feedrico": { "releases": true },
+    "primico": { "releases": true },
+    "ferrico_dot_app": { "releases": true }
+  }
+}
