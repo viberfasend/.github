@@ -4,6 +4,7 @@ The one place for what the viberfasend repos share.
 
 - Branch rules and repo settings: [repo-settings/README.md](repo-settings/README.md)
 - Releases and the `CI passed` gate: [docs/releasing.md](docs/releasing.md)
+- Which CI runner to use, and Dependabot: [docs/ci.md](docs/ci.md)
 - Public organization page: [profile/](profile/README.md)
 - Logo: [logo/](logo/README.md)
 
