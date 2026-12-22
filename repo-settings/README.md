@@ -27,13 +27,19 @@ settings shows up as drift.
 
 ### Merge methods
 
-| Repo | Method | Why |
-|---|---|---|
-| clubpub | squash | As before. The PR title is the commit title; release-plz reads it. |
-| clubpub-web | rebase | Its rule is "rebase, never merge commits"; recent PRs landed commit by commit. |
-| feedrico | rebase | As before: every commit lands as written. |
-| primico | squash | 25 of the last 30 commits on `main` were squash merges. The newest few were rebased, so this is a judgement call. |
-| ferrico_dot_app | squash | Its release PR is squashed, so a changelog edit in it does not stop the release. Before, it mostly used merge commits, which linear history forbids. |
+**Rebase and merge** is the only method in every viberfasend repo. Merge commits and squash are
+switched off. This also goes for new repos and for those the script doesn't cover:
+
+```sh
+gh api -X PATCH repos/viberfasend/<repo> \
+  -F allow_rebase_merge=true -F allow_merge_commit=false -F allow_squash_merge=false
+```
+
+Every commit of a pull request lands on `main` as written, and the version is worked out from those
+commits. So each one needs a Conventional Commits message, not only the PR title.
+
+The exception is ClubPub, which squashes and has no merge commits either: its check looks at the
+PR title only, and that title becomes the commit release-plz reads.
 
 ## How to run it
 

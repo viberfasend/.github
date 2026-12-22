@@ -5,7 +5,7 @@
     "clubpub": { "merge": "squash", "releases": true },
     "clubpub-web": { "merge": "rebase", "releases": false },
     "feedrico": { "merge": "rebase", "releases": true },
-    "primico": { "merge": "squash", "releases": true },
-    "ferrico_dot_app": { "merge": "squash", "releases": true }
+    "primico": { "merge": "rebase", "releases": true },
+    "ferrico_dot_app": { "merge": "rebase", "releases": true }
   }
 }

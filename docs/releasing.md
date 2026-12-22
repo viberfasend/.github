@@ -36,17 +36,15 @@ REPO=viberfasend/<repo>
 
    Running "Release PR" again replaces the branch and **overwrites your edits**.
    Do it if `main` got new commits, then edit again.
-3. Merge it with the repo's merge method (`--squash` or `--rebase`):
+3. Merge it (ClubPub: `--squash`):
 
    ```sh
-   gh pr merge release/next -R $REPO --squash
+   gh pr merge release/next -R $REPO --rebase
    ```
 
-   The release starts on its own only if the last commit that lands on `main`
-   starts with `chore(release): `. In a **rebase** repo, an extra commit with
-   your changelog edit breaks that. Either amend the release commit instead of
-   adding one, or merge and then start the release by hand:
-   `gh workflow run release.yml -R $REPO --ref main`.
+   The release starts on its own if one of the merged commits is `chore(release): X.Y.Z` for
+   the version in the manifest. An extra commit with your changelog edit is fine. If nothing
+   starts: `gh workflow run release.yml -R $REPO --ref main`.
 4. Approve the environment `release` once the builds are done. In the browser:
    the `Release` run, *Review deployments*. Or:
 
