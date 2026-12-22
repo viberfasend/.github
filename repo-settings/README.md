@@ -18,28 +18,31 @@ settings shows up as drift.
   repos with releases: `v*` tags cannot be moved or deleted, except by admins.
   Creating them is not restricted, because the release workflow creates the tag
   with `GITHUB_TOKEN`.
-- Merge method from [repos.json](repos.json), no merge commits, branches deleted
-  after merge.
+- [Squash merge only](#squash-merge-everywhere), branches deleted after merge.
 - Secret scanning, push protection, Dependabot security updates.
 - Actions: the token is read-only by default and Actions may open pull requests.
 - For repos with releases, the environment `release`: only the branch `main` may
   deploy, `andi1984` must approve and may approve their own run.
 
-### Merge methods
+### Squash merge everywhere
 
-**Rebase and merge** is the only method in every viberfasend repo. Merge commits and squash are
-switched off. This also goes for new repos and for those the script doesn't cover:
+Squash is the only merge method in every viberfasend repo. Merge commits and rebase merges are
+switched off. A pull request becomes one commit on `main`: the PR title is its subject, the PR
+description its body.
+
+- The **PR title** decides the version and the changelog line, so it must follow Conventional
+  Commits (`feat(ui): …`, `fix: …`). The workflow `pr-title.yml` checks it.
+- A breaking change needs `!` in the title. A `BREAKING CHANGE:` footer counts only in the PR
+  description, not in the PR's commits.
+- One user-facing change per PR: a squashed PR gives one changelog line.
+
+Repos the script doesn't cover (new ones, or without CI) get the same setting by hand:
 
 ```sh
 gh api -X PATCH repos/viberfasend/<repo> \
-  -F allow_rebase_merge=true -F allow_merge_commit=false -F allow_squash_merge=false
+  -F allow_squash_merge=true -F allow_rebase_merge=false -F allow_merge_commit=false \
+  -f squash_merge_commit_title=PR_TITLE -f squash_merge_commit_message=PR_BODY
 ```
-
-Every commit of a pull request lands on `main` as written, and the version is worked out from those
-commits. So each one needs a Conventional Commits message, not only the PR title.
-
-The exception is ClubPub, which squashes and has no merge commits either: its check looks at the
-PR title only, and that title becomes the commit release-plz reads.
 
 ## How to run it
 

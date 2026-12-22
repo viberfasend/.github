@@ -111,6 +111,8 @@ class ApplyTest(unittest.TestCase):
             "repo": {
                 "default_branch": "main", "allow_squash_merge": True, "allow_rebase_merge": True,
                 "allow_merge_commit": True, "delete_branch_on_merge": False,
+                "squash_merge_commit_title": "COMMIT_OR_PR_TITLE",
+                "squash_merge_commit_message": "COMMIT_MESSAGES",
                 "security_and_analysis": {"secret_scanning": off,
                                           "secret_scanning_push_protection": off},
             },
@@ -153,7 +155,9 @@ class ApplyTest(unittest.TestCase):
                          ["protect-main", "protect-release-tags"])
         self.assertEqual([p["name"] for p in self.state["policies"]], ["main"])
         self.assertFalse(self.state["repo"]["allow_merge_commit"])
-        self.assertFalse(self.state["repo"]["allow_squash_merge"])
+        self.assertFalse(self.state["repo"]["allow_rebase_merge"])
+        self.assertTrue(self.state["repo"]["allow_squash_merge"])
+        self.assertEqual(self.state["repo"]["squash_merge_commit_title"], "PR_TITLE")
 
         self.state["writes"] = []
         again = self.run_script("--apply")

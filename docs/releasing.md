@@ -36,15 +36,15 @@ REPO=viberfasend/<repo>
 
    Running "Release PR" again replaces the branch and **overwrites your edits**.
    Do it if `main` got new commits, then edit again.
-3. Merge it (ClubPub: `--squash`):
+3. Merge it:
 
    ```sh
-   gh pr merge release/next -R $REPO --rebase
+   gh pr merge release/next -R $REPO --squash
    ```
 
-   The release starts on its own if one of the merged commits is `chore(release): X.Y.Z` for
-   the version in the manifest. An extra commit with your changelog edit is fine. If nothing
-   starts: `gh workflow run release.yml -R $REPO --ref main`.
+   The release starts on its own, because the commit on `main` starts with
+   `chore(release): `. So don't change the PR title. An extra commit with your changelog edit is
+   fine, it is squashed. If nothing starts: `gh workflow run release.yml -R $REPO --ref main`.
 4. Approve the environment `release` once the builds are done. In the browser:
    the `Release` run, *Review deployments*. Or:
 
@@ -139,6 +139,7 @@ cheap first job find out whether code changed and skip the expensive jobs with
 
 ## Adding a repo to the scheme
 
+0. Copy `pr-title.yml` from another repo, and set squash merge.
 1. `ci.yml`: add the `CI passed` job (see above), with `workflow_dispatch`, and
    no path filter on `pull_request`.
 2. With releases: add `release-pr.yml`, `release.yml` and `CHANGELOG.md`, using

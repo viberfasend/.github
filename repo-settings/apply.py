@@ -48,18 +48,16 @@ class Change:
 # --- repo, security and Actions settings ------------------------------------
 
 
-def repo_changes(base, repo, config):
+def repo_changes(base, repo):
     info = api(base)
-    squash = config["merge"] == "squash"
     wanted = {
-        "allow_squash_merge": squash,
-        "allow_rebase_merge": not squash,
+        "allow_squash_merge": True,
+        "allow_rebase_merge": False,
         "allow_merge_commit": False,
         "delete_branch_on_merge": True,
+        "squash_merge_commit_title": "PR_TITLE",
+        "squash_merge_commit_message": "PR_BODY",
     }
-    if squash:
-        wanted["squash_merge_commit_title"] = "PR_TITLE"
-        wanted["squash_merge_commit_message"] = "PR_BODY"
     missing = [key for key in wanted if key not in info]
     if missing or "security_and_analysis" not in info:
         raise Failed(f"{repo}: cannot read the settings. Is `gh` logged in as an admin?")
@@ -265,7 +263,7 @@ def plan(repo, settings):
     """Returns (changes, blocked). `blocked` lists what must wait, and why."""
     config = settings["repos"][repo]
     base = f"repos/{settings['owner']}/{repo}"
-    default_branch, changes = repo_changes(base, repo, config)
+    default_branch, changes = repo_changes(base, repo)
 
     existing = [api(f"{base}/rulesets/{r['id']}")
                 for r in api(f"{base}/rulesets?includes_parents=false&per_page=100")]
