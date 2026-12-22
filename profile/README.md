@@ -34,6 +34,26 @@ Everything in this org started as a "what if…" and was built largely by talkin
 | [**Racing game**](https://github.com/viberfasend/love2dgame) | 2D racing game with neuroevolution AI opponents. Started in Love2D/Lua, ported to Rust on Bevy. The pure simulation lives in its own engine-free, unit-tested crate. | Rust · Bevy 0.16 · Lua (legacy) | `cargo run` |
 | [**Primico**](https://github.com/viberfasend/primico) | Local-first todo app for Android and the desktop (formerly Cadence). Importance first, due date breaks ties, with recurrence that understands both calendar rules and "n days after completion". Fully usable offline and signed out; sync is an optional sign-in against a database you control. | Kotlin · Compose Multiplatform · SQLDelight | [Website](https://viberfasend.github.io/primico/) |
 
+## Latest releases
+
+<!-- releases:start (written by scripts/release_timeline.py, don't edit) -->
+
+| Date | Releases |
+| --- | --- |
+| 22 Dec 2026 | **ClubPub** [0.4.0](https://github.com/viberfasend/clubpub/releases/tag/v0.4.0), [0.3.0](https://github.com/viberfasend/clubpub/releases/tag/v0.3.0) |
+| 21 Dec 2026 | **Primico** [4.12.0](https://github.com/viberfasend/primico/releases/tag/v4.12.0) |
+| 19 Dec 2026 | **ClubPub** [0.2.0](https://github.com/viberfasend/clubpub/releases/tag/v0.2.0) |
+| 18 Dec 2026 | **ClubPub** [0.1.0](https://github.com/viberfasend/clubpub/releases/tag/v0.1.0) · **Primico** [4.11.0](https://github.com/viberfasend/primico/releases/tag/v4.11.0) |
+| 12 Dec 2026 | **Feedrico** [0.6.1](https://github.com/viberfasend/feedrico/releases/tag/v0.6.1) |
+| 11 Dec 2026 | **Feedrico** [0.6.0](https://github.com/viberfasend/feedrico/releases/tag/v0.6.0) |
+| 10 Dec 2026 | **Primico** [4.10.0](https://github.com/viberfasend/primico/releases/tag/v4.10.0), [4.9.0](https://github.com/viberfasend/primico/releases/tag/v4.9.0) |
+| 7 Dec 2026 | **Primico** [4.8.0](https://github.com/viberfasend/primico/releases/tag/v4.8.0) |
+| 6 Dec 2026 | **Primico** [4.7.0](https://github.com/viberfasend/primico/releases/tag/v4.7.0) |
+| 29 Nov 2026 | **Feedrico** [0.5.2](https://github.com/viberfasend/feedrico/releases/tag/v0.5.2), [0.5.1](https://github.com/viberfasend/feedrico/releases/tag/v0.5.1) |
+| 28 Nov 2026 | **Feedrico** [0.5.0](https://github.com/viberfasend/feedrico/releases/tag/v0.5.0) |
+
+<!-- releases:end -->
+
 ## How these get built
 
 The workflow is roughly the same across repos:
