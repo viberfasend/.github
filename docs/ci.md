@@ -26,6 +26,22 @@ saved on `main`.
 
 A private repo has only a limited number of free GitHub minutes. Check that before copying this.
 
+## What a pull request builds
+
+The minimum that shows the code still compiles. Everything else waits for the release.
+
+| What runs | Builds |
+|---|---|
+| Pull requests | Lints, tests and one build; a second system only where the app has code for it. Never macOS |
+| The release PR, or CI started by hand | Every system the app ships for |
+| Release | The packages |
+
+- **No macOS on pull requests.** GitHub's macOS runners are short: jobs wait, and are then cancelled.
+- **Don't compile the same code twice** in one pull request if one job can do both.
+- For a change to platform code, start the full CI by hand on the branch.
+
+A repo without a release PR builds its packages only for the release tag.
+
 ## Dependabot
 
 Security updates come as **one** pull request per package manager and folder, not one per package.
