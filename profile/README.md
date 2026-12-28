@@ -52,7 +52,6 @@ Everything in this org started as a "what if…" and was built largely by talkin
 | 7 Dec 2026 | **Primico** [4.8.0](https://github.com/viberfasend/primico/releases/tag/v4.8.0) |
 | 6 Dec 2026 | **Primico** [4.7.0](https://github.com/viberfasend/primico/releases/tag/v4.7.0) |
 | 29 Nov 2026 | **Feedrico** [0.5.2](https://github.com/viberfasend/feedrico/releases/tag/v0.5.2), [0.5.1](https://github.com/viberfasend/feedrico/releases/tag/v0.5.1) |
-| 28 Nov 2026 | **Feedrico** [0.5.0](https://github.com/viberfasend/feedrico/releases/tag/v0.5.0) |
 
 <!-- releases:end -->
 
