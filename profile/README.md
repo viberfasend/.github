@@ -40,6 +40,7 @@ Everything in this org started as a "what if…" and was built largely by talkin
 
 | Date | Releases |
 | --- | --- |
+| 29 Dec 2026 | **Primico** [4.15.1](https://github.com/viberfasend/primico/releases/tag/v4.15.1), [4.15.0](https://github.com/viberfasend/primico/releases/tag/v4.15.0), [4.14.0](https://github.com/viberfasend/primico/releases/tag/v4.14.0) |
 | 27 Dec 2026 | **ClubPub** [0.5.0](https://github.com/viberfasend/clubpub/releases/tag/v0.5.0) |
 | 23 Dec 2026 | **Feedrico** [0.8.0](https://github.com/viberfasend/feedrico/releases/tag/v0.8.0), [0.7.0](https://github.com/viberfasend/feedrico/releases/tag/v0.7.0) · **Primico** [4.13.0](https://github.com/viberfasend/primico/releases/tag/v4.13.0) |
 | 22 Dec 2026 | **ClubPub** [0.4.0](https://github.com/viberfasend/clubpub/releases/tag/v0.4.0), [0.3.0](https://github.com/viberfasend/clubpub/releases/tag/v0.3.0) |
@@ -51,7 +52,6 @@ Everything in this org started as a "what if…" and was built largely by talkin
 | 10 Dec 2026 | **Primico** [4.10.0](https://github.com/viberfasend/primico/releases/tag/v4.10.0), [4.9.0](https://github.com/viberfasend/primico/releases/tag/v4.9.0) |
 | 7 Dec 2026 | **Primico** [4.8.0](https://github.com/viberfasend/primico/releases/tag/v4.8.0) |
 | 6 Dec 2026 | **Primico** [4.7.0](https://github.com/viberfasend/primico/releases/tag/v4.7.0) |
-| 29 Nov 2026 | **Feedrico** [0.5.2](https://github.com/viberfasend/feedrico/releases/tag/v0.5.2), [0.5.1](https://github.com/viberfasend/feedrico/releases/tag/v0.5.1) |
 
 <!-- releases:end -->
 
